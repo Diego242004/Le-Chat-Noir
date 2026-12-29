@@ -1,0 +1,16 @@
+[
+  {
+    "id": "evento-mesa-tapas",
+    "category": "Tapas y Canapés",
+    "title": "Barra de Tapas & Canapés de Autor",
+    "description": "Selección artesanal de tapas gourmet preparadas al momento con ingredientes frescos, presentación de alta cocina y montaje elegante.",
+    "priceFrom": 4200,
+    "minGuests": "Desde 30 invitados",
+    "includes": [
+      "Variedad de tapas saladas y gourmet de autor",
+      "Montaje en madera, cerámica y bases elevadas",
+      "Servicio y reposición durante el evento"
+    ],
+    "image": "/eventos/tapas/tapa-01.jpg"
+  }
+]

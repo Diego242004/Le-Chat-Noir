@@ -1,0 +1,1242 @@
+/* Diseño original de Le Chat Noir Cafetería, encapsulado en .cafeteria-original */
+.cafeteria-original {
+  --ink: #151513;
+  --paper: #f3eddf;
+  --coffee: #5c341e;
+  --gold: #d8ad65;
+  --muted: #a39a8c;
+
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.cafeteria-original *,
+.cafeteria-original *::before,
+.cafeteria-original *::after {
+  box-sizing: border-box;
+}
+
+.cafeteria-original a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cafeteria-original .topbar {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(24px, 5vw, 80px);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid #dcd4c5;
+}
+
+.cafeteria-original .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  line-height: 0.85;
+}
+
+.cafeteria-original .brand img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cafeteria-original .brand em {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.cafeteria-original .topbar nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 13px;
+}
+
+.cafeteria-original .topbar nav > a:not(.nav-cta):not(.nav-pill) {
+  position: relative;
+}
+
+.cafeteria-original .topbar nav > a:not(.nav-cta):not(.nav-pill):hover,
+.cafeteria-original .text-link:hover {
+  color: var(--coffee);
+}
+
+.cafeteria-original .topbar nav > a:not(.nav-cta):not(.nav-pill)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.cafeteria-original .topbar nav > a:not(.nav-cta):not(.nav-pill):hover::after,
+.cafeteria-original .topbar nav > a:not(.nav-cta):not(.nav-pill):focus-visible::after,
+.cafeteria-original .topbar nav > a[aria-current="location"]::after {
+  transform: scaleX(1);
+}
+
+.cafeteria-original .topbar nav > a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
+}
+
+/* Botón píldora "Eventos y Catering" adaptado al diseño original */
+.cafeteria-original .nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 9999px;
+  border: 1px solid #c4b59f;
+  background: #fbf7ef;
+  color: var(--ink);
+  font: 500 12.5px 'DM Sans', sans-serif;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cafeteria-original .nav-pill-icon {
+  width: 15px;
+  height: 15px;
+  color: #b58438;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.cafeteria-original .nav-pill:hover,
+.cafeteria-original .nav-pill:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(21, 21, 19, 0.14);
+}
+
+.cafeteria-original .nav-pill:hover .nav-pill-icon,
+.cafeteria-original .nav-pill:focus-visible .nav-pill-icon {
+  color: var(--gold);
+}
+
+.cafeteria-original .nav-cta {
+  padding: 12px 17px;
+  background: var(--ink);
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* Botón de Carrito en el Navbar original */
+.cafeteria-original .nav-cart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 9999px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 12.5px 'DM Sans', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cafeteria-original .nav-cart:hover,
+.cafeteria-original .nav-cart:focus-visible {
+  background: var(--coffee);
+  border-color: var(--coffee);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(92, 52, 30, 0.2);
+}
+
+.cafeteria-original .nav-cart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  background: var(--gold);
+  color: var(--ink);
+  font: 700 11px 'DM Mono', monospace;
+}
+
+.cafeteria-original .topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cafeteria-original .menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 23px;
+  width: 44px;
+  height: 44px;
+  position: relative;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.cafeteria-original .menu-toggle span {
+  display: block;
+  position: absolute;
+  left: 11px;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.cafeteria-original .menu-toggle span:nth-child(1) { top: 14px; }
+.cafeteria-original .menu-toggle span:nth-child(2) { top: 21px; }
+.cafeteria-original .menu-toggle span:nth-child(3) { top: 28px; }
+.cafeteria-original .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.cafeteria-original .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.cafeteria-original .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.cafeteria-original .menu-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.cafeteria-original .hero {
+  min-height: calc(100vh - 80px);
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(70px, 12vw, 150px) clamp(24px, 10vw, 150px) 85px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.cafeteria-original .hero-copy {
+  position: relative;
+  z-index: 2;
+  width: 58%;
+}
+
+.cafeteria-original .eyebrow {
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  margin: 0 0 20px;
+}
+
+.cafeteria-original .hero h1,
+.cafeteria-original h2 {
+  font: 500 clamp(44px, 6.2vw, 92px) / 0.98 'Playfair Display', serif;
+  letter-spacing: -3px;
+  margin: 0;
+}
+
+.cafeteria-original .hero h1 i,
+.cafeteria-original h2 i {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.cafeteria-original .hero-line {
+  display: block;
+}
+
+.cafeteria-original .lede {
+  color: #d2c8b9;
+  max-width: 395px;
+  line-height: 1.7;
+  font-size: 16px;
+  margin: 30px 0;
+}
+
+.cafeteria-original .hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.cafeteria-original .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 23px;
+  border: 0;
+  padding: 15px 19px;
+  font: 500 12px 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.cafeteria-original .nav-cta {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.cafeteria-original .button:hover,
+.cafeteria-original .button:focus-visible,
+.cafeteria-original .nav-cta:hover,
+.cafeteria-original .nav-cta:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 22px #d8ad6526;
+}
+
+.cafeteria-original .button:active,
+.cafeteria-original .nav-cta:active {
+  transform: translateY(0);
+}
+
+.cafeteria-original .gold {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.cafeteria-original .button span {
+  font-size: 18px;
+}
+
+.cafeteria-original .text-link {
+  font-size: 13px;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 5px;
+}
+
+.cafeteria-original .text-link span {
+  margin-left: 8px;
+}
+
+.cafeteria-original .hero-art {
+  position: absolute;
+  right: 7vw;
+  bottom: 10%;
+  width: min(41vw, 560px);
+  height: 500px;
+  pointer-events: none;
+}
+
+.cafeteria-original .hero-glow {
+  position: absolute;
+  width: 65vw;
+  height: 65vw;
+  right: -20vw;
+  top: -20vw;
+  border-radius: 50%;
+  background: #36291e;
+}
+
+.cafeteria-original .moon {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  background: #e0c083;
+  border-radius: 50%;
+  right: 100px;
+  top: 0;
+  opacity: 0.96;
+}
+
+.cafeteria-original .cat {
+  position: absolute;
+  z-index: 2;
+  right: 142px;
+  top: 125px;
+  width: 170px;
+  height: 160px;
+  background: #0b0b0a;
+  border-radius: 48% 48% 40% 40%;
+  border: 3px solid var(--paper);
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  align-items: center;
+  padding: 14px 0 0;
+  font-size: 40px;
+  color: var(--paper);
+  font-family: inherit;
+  cursor: pointer;
+  appearance: none;
+  pointer-events: auto;
+  transform-origin: 50% 90%;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s;
+}
+
+.cafeteria-original .cat.playful {
+  transform: translateY(-12px) rotate(-9deg);
+  border-color: var(--gold);
+}
+
+.cafeteria-original .cat:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 8px;
+}
+
+.cafeteria-original .cat::before,
+.cafeteria-original .cat::after {
+  content: '';
+  position: absolute;
+  top: -35px;
+  border-style: solid;
+  border-width: 0 33px 52px;
+  border-color: transparent transparent #0b0b0a;
+}
+
+.cafeteria-original .cat::before { left: 0; transform: rotate(-20deg); }
+.cafeteria-original .cat::after { right: 0; transform: rotate(20deg); }
+.cafeteria-original .cat b { position: absolute; bottom: 22px; font-size: 24px; }
+.cafeteria-original .cat > span { display: inline-block; transform-origin: center; animation: cat-blink 7s ease-in-out infinite; }
+
+.cafeteria-original .cup {
+  position: absolute;
+  z-index: 3;
+  bottom: 45px;
+  right: 42px;
+  width: 360px;
+  height: 220px;
+  background: #eee4d3;
+  border: 4px solid #0b0b0a;
+  border-radius: 20px 20px 90px 90px;
+  transform: rotate(-3deg);
+}
+
+.cafeteria-original .cup::after {
+  content: '';
+  position: absolute;
+  right: -110px;
+  top: 40px;
+  width: 120px;
+  height: 115px;
+  border: 18px solid #eee4d3;
+  border-radius: 0 100px 100px 0;
+}
+
+.cafeteria-original .coffee {
+  height: 42px;
+  background: #472716;
+  border: 4px solid #0b0b0a;
+  border-radius: 50%;
+  margin: -18px 14px;
+}
+
+.cafeteria-original .cup-mark {
+  font-size: 50px;
+  text-align: center;
+  color: var(--coffee);
+  margin-top: 45px;
+}
+
+.cafeteria-original .saucer {
+  position: absolute;
+  bottom: 20px;
+  right: 15px;
+  width: 410px;
+  height: 55px;
+  background: #d7c6ae;
+  border-radius: 50%;
+}
+
+.cafeteria-original .steam {
+  position: absolute;
+  left: 46px;
+  right: 46px;
+  top: -112px;
+  height: 100px;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-around;
+}
+
+.cafeteria-original .steam span {
+  width: 22px;
+  height: 74px;
+  border-left: 3px solid rgba(243, 237, 223, 0.55);
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0;
+  animation: coffee-steam 4s ease-in-out infinite;
+}
+
+.cafeteria-original .steam span:nth-child(2) { animation-delay: 1.3s; height: 90px; }
+.cafeteria-original .steam span:nth-child(3) { animation-delay: 2.6s; }
+
+.cafeteria-original .scroll {
+  position: absolute;
+  bottom: 28px;
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1.2px;
+  color: #c6bba9;
+}
+
+.cafeteria-original .scroll span {
+  margin-left: 8px;
+  color: var(--gold);
+}
+
+.cafeteria-original section[id] {
+  scroll-margin-top: 80px;
+}
+
+.cafeteria-original .section-wrap {
+  max-width: 1220px;
+  margin: auto;
+  padding: 120px clamp(24px, 5vw, 70px);
+}
+
+.cafeteria-original .story {
+  display: grid;
+  grid-template-columns: 12% 47% 35%;
+  gap: 3%;
+}
+
+.cafeteria-original .story-number {
+  font: 12px 'DM Mono', monospace;
+  color: var(--coffee);
+}
+
+.cafeteria-original h2 {
+  font-size: clamp(42px, 5.4vw, 72px);
+  color: var(--ink);
+}
+
+.cafeteria-original .story-copy {
+  padding-top: 65px;
+  line-height: 1.8;
+  color: #665e53;
+}
+
+.cafeteria-original .story-copy .text-link {
+  display: inline-block;
+  margin-top: 19px;
+  color: var(--ink);
+}
+
+.cafeteria-original .menu-section {
+  background: #e7ddcc;
+  padding-bottom: 40px;
+}
+
+.cafeteria-original .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+
+.cafeteria-original .section-heading p {
+  font-size: 13px;
+  color: #756e62;
+  line-height: 1.7;
+}
+
+.cafeteria-original .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 58px 0 24px;
+}
+
+.cafeteria-original .filters button {
+  font: 12px 'DM Sans';
+  background: none;
+  border: 1px solid #bfb3a3;
+  padding: 10px 17px;
+  cursor: pointer;
+  color: var(--ink);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.cafeteria-original .filters button.active,
+.cafeteria-original .filters button:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.cafeteria-original .filters button:focus-visible,
+.cafeteria-original .button:focus-visible,
+.cafeteria-original .nav-cta:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* Menú E-Commerce con Cards adaptadas a la estética original */
+.cafeteria-original .products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  padding-top: 12px;
+}
+
+.cafeteria-original .product-card {
+  display: flex;
+  flex-direction: column;
+  background: #fbf7ef;
+  border: 1px solid #d5c7b4;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 0;
+  margin: 0 !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.cafeteria-original .product-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 14px 32px rgba(21, 21, 19, 0.09);
+  background-color: #fbf7ef;
+}
+
+.cafeteria-original .product-card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background: #ffffff;
+  overflow: hidden;
+  border-bottom: 1px solid #ebe2d3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cafeteria-original .product-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.cafeteria-original .product-card:hover .product-card-media img {
+  transform: scale(1.05);
+}
+
+.cafeteria-original .product-card-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+}
+
+.cafeteria-original .product-card-placeholder .product-icon {
+  width: 58px;
+  height: 58px;
+  background: #f3eddf;
+  border: 1px solid #dfd2be;
+  font-size: 24px;
+}
+
+.cafeteria-original .product-card-placeholder small {
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #a39a8c;
+}
+
+.cafeteria-original .product-card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(251, 247, 239, 0.94);
+  border: 1px solid #dcd1bf;
+  font: 500 10px 'DM Mono', monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--coffee);
+}
+
+.cafeteria-original .product-card-cal {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: rgba(21, 21, 19, 0.78);
+  color: var(--paper);
+  font: 10px 'DM Mono', monospace;
+}
+
+.cafeteria-original .product-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 20px 20px;
+}
+
+.cafeteria-original .product-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.cafeteria-original .product-card-top h3 {
+  font: 600 16px 'DM Sans', sans-serif;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.cafeteria-original .product-card-price {
+  font: 600 16px 'DM Mono', monospace;
+  color: var(--coffee);
+  white-space: nowrap;
+}
+
+.cafeteria-original .product-card-desc {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #6e665b;
+  margin: 0 0 18px;
+  flex: 1;
+}
+
+.cafeteria-original .product-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.cafeteria-original .qty-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #cfc1ad;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden;
+  height: 38px;
+}
+
+.cafeteria-original .qty-control button {
+  width: 30px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.cafeteria-original .qty-control button:hover {
+  background: #f3eddf;
+}
+
+.cafeteria-original .qty-control span {
+  min-width: 26px;
+  text-align: center;
+  font: 600 12px 'DM Mono', monospace;
+  color: var(--ink);
+}
+
+.cafeteria-original .add-to-cart-btn {
+  flex: 1;
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 12px 'DM Sans', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.cafeteria-original .add-to-cart-btn:hover {
+  background: var(--coffee);
+}
+
+.cafeteria-original .add-to-cart-btn:active {
+  transform: scale(0.98);
+}
+
+.cafeteria-original .add-to-cart-btn.is-added {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+@media (max-width: 1024px) {
+  .cafeteria-original .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .cafeteria-original .products-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cafeteria-original .product-icon {
+  width: 49px;
+  height: 49px;
+  background: #cbb392;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--coffee);
+  font-size: 22px;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.cafeteria-original .product-category {
+  font: 10px 'DM Mono';
+  letter-spacing: 1px;
+  color: var(--coffee);
+  margin: 0 0 5px;
+}
+
+.cafeteria-original .product h3 {
+  font: 600 17px 'DM Sans';
+  margin: 0 0 6px;
+}
+
+.cafeteria-original .product p:not(.product-category) {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #756e62;
+  margin: 0;
+}
+
+.cafeteria-original .product-meta {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cafeteria-original .product-meta strong {
+  display: block;
+  font-size: 15px;
+}
+
+.cafeteria-original .product-meta small {
+  display: block;
+  margin-top: 8px;
+  font: 10px 'DM Mono';
+  color: #756e62;
+}
+
+/* Galería */
+.cafeteria-original .gallery {
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 48% 52%;
+  background: var(--coffee);
+  color: var(--paper);
+}
+
+.cafeteria-original .gallery-main {
+  position: relative;
+  padding: 110px clamp(24px, 8vw, 125px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cafeteria-original .gallery h2 {
+  color: var(--paper);
+  position: relative;
+  z-index: 1;
+}
+
+.cafeteria-original .gallery-intro {
+  max-width: 290px;
+  margin: 28px 0 0;
+  position: relative;
+  z-index: 1;
+  color: #e4d7c4;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.cafeteria-original .gallery-counter {
+  position: absolute;
+  bottom: 55px;
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: 1px;
+  color: #d6c7b1;
+}
+
+.cafeteria-original .gallery-counter span {
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.cafeteria-original .gallery-carousel {
+  background: var(--ink);
+  display: grid;
+  grid-template-rows: 1fr 86px;
+  min-width: 0;
+}
+
+.cafeteria-original .gallery-image-wrap {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: #201c18;
+}
+
+.cafeteria-original .gallery-image-wrap img,
+.cafeteria-original .gallery-image-wrap video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cafeteria-original .gallery-image-wrap video {
+  background: #111;
+}
+
+.cafeteria-original .gallery-image-wrap:has(img[alt*="fresas"])::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  background: url('/gallery/fresas.jpeg') center / cover no-repeat;
+  filter: blur(20px) brightness(0.58) saturate(0.85);
+  transform: scale(1.08);
+  z-index: 0;
+}
+
+.cafeteria-original .gallery-image-wrap img[alt*="fresas"] {
+  position: relative;
+  z-index: 1;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+}
+
+.cafeteria-original .gallery-image-wrap:has(img[alt*="fresas"]) .gallery-overlay {
+  z-index: 2;
+}
+
+.cafeteria-original .gallery-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 70px 38px 28px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+  color: #fff;
+}
+
+.cafeteria-original .gallery-overlay p {
+  margin: 0;
+  font: 500 clamp(19px, 2vw, 27px) 'Playfair Display', serif;
+}
+
+.cafeteria-original .gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  background: #11110f;
+}
+
+.cafeteria-original .gallery-controls > button {
+  width: 45px;
+  height: 45px;
+  border: 1px solid #827767;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--paper);
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.cafeteria-original .gallery-controls > button:hover {
+  background: var(--gold);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.cafeteria-original .gallery-controls button:focus-visible,
+.cafeteria-original .gallery-dots button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.cafeteria-original .gallery-dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cafeteria-original .gallery-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #746b60;
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.cafeteria-original .gallery-dots button.active {
+  width: 25px;
+  border-radius: 8px;
+  background: var(--gold);
+}
+
+/* Visítanos y Contacto */
+.cafeteria-original .visit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+}
+
+.cafeteria-original .visit-details {
+  padding-top: 45px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.cafeteria-original .visit-details span {
+  font: 10px 'DM Mono';
+  letter-spacing: 1px;
+  color: var(--coffee);
+}
+
+.cafeteria-original .visit-details p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.cafeteria-original .outline {
+  border: 1px solid var(--ink);
+  background: transparent;
+  align-self: start;
+  max-width: max-content;
+}
+
+.cafeteria-original .contact {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 110px max(8vw, 24px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12vw;
+}
+
+.cafeteria-original .contact h2 {
+  color: var(--paper);
+}
+
+.cafeteria-original .contact-intro > p:last-child {
+  color: #b8ac9b;
+  max-width: 280px;
+  line-height: 1.7;
+}
+
+.cafeteria-original .contact form {
+  padding-top: 15px;
+}
+
+.cafeteria-original .contact label {
+  display: block;
+  color: #d8cfc0;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.cafeteria-original input,
+.cafeteria-original textarea {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #60584e;
+  color: #fff;
+  font: 15px 'DM Sans';
+  padding: 10px 0;
+  outline: none;
+}
+
+.cafeteria-original textarea {
+  height: 75px;
+  resize: vertical;
+}
+
+.cafeteria-original footer {
+  background: #0b0b0a;
+  color: #d2c7b4;
+  padding: 35px max(5vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+.cafeteria-original footer .brand {
+  color: var(--paper);
+}
+
+.cafeteria-original .social-links {
+  display: flex;
+  gap: 10px;
+}
+
+.cafeteria-original .social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 11px;
+  border: 1px solid #5f594f;
+  color: #eee4d3;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.cafeteria-original .social-links a:hover {
+  background: var(--gold);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.cafeteria-original .social-links a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.cafeteria-original .social-links svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.cafeteria-original .social-links a:last-child svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.cafeteria-original .social-links span {
+  font: 500 11px 'DM Sans', sans-serif;
+}
+
+@keyframes coffee-steam {
+  0% { opacity: 0; transform: translate(0, 20px) scaleX(0.8); }
+  30% { opacity: 0.55; }
+  70% { opacity: 0.3; }
+  100% { opacity: 0; transform: translate(12px, -25px) scaleX(1.25); }
+}
+
+@keyframes cat-blink {
+  0%, 43%, 47%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(0.12); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cafeteria-original .cat:hover { transform: translateY(-9px) rotate(8deg); border-color: var(--gold); }
+  .cafeteria-original .cat.playful:hover { transform: translateY(-12px) rotate(-9deg); }
+  .cafeteria-original .product:hover { background-color: #f3eddf80; box-shadow: 0 5px 18px #5c341e08; }
+  .cafeteria-original .product:hover .product-icon { transform: translateY(-3px) rotate(-8deg); background-color: #d8ad65; }
+}
+
+@media (max-width: 900px) {
+  .cafeteria-original .topbar { height: 65px; }
+  .cafeteria-original .menu-toggle { display: block; }
+  .cafeteria-original .topbar nav,
+  .cafeteria-original .topbar nav.open {
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    background: var(--paper);
+    overflow: hidden;
+    transition: max-height 0.32s ease, padding 0.32s ease, opacity 0.25s ease, visibility 0.32s;
+  }
+  .cafeteria-original .topbar nav {
+    max-height: 0;
+    padding: 0 24px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    border-bottom: 0;
+  }
+  .cafeteria-original .topbar nav.open {
+    max-height: 440px;
+    padding: 14px 24px 20px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    border-bottom: 1px solid #dcd4c5;
+    box-shadow: 0 12px 20px #15151312;
+  }
+  .cafeteria-original .topbar nav > a {
+    padding: 11px 13px;
+  }
+  .cafeteria-original .topbar nav > a.nav-pill {
+    justify-content: center;
+    margin-top: 4px;
+  }
+  .cafeteria-original .topbar nav > a:not(.nav-cta):not(.nav-pill)::after {
+    left: 13px;
+    right: auto;
+    width: 32px;
+    bottom: 5px;
+  }
+  .cafeteria-original .hero { min-height: 700px; padding: 75px 24px; }
+  .cafeteria-original .hero-copy { width: 100%; }
+  .cafeteria-original .hero h1 { font-size: 55px; letter-spacing: -2px; }
+  .cafeteria-original .hero-art { opacity: 0.45; right: -160px; bottom: 0; width: 500px; transform: scale(0.8); }
+  .cafeteria-original .hero-actions { flex-wrap: wrap; }
+  .cafeteria-original .story,
+  .cafeteria-original .visit,
+  .cafeteria-original .contact { grid-template-columns: 1fr; gap: 25px; }
+  .cafeteria-original .story-number { display: none; }
+  .cafeteria-original .story-copy { padding-top: 0; }
+  .cafeteria-original .section-heading { display: block; }
+  .cafeteria-original .products { grid-template-columns: 1fr; }
+  .cafeteria-original .product:nth-child(odd),
+  .cafeteria-original .product:nth-child(even) { margin: 0; }
+  .cafeteria-original .gallery { grid-template-columns: 1fr; min-height: 0; }
+  .cafeteria-original .gallery-main { min-height: 330px; padding: 72px 24px; }
+  .cafeteria-original .gallery-intro { margin-top: 20px; }
+  .cafeteria-original .gallery-counter { bottom: 28px; }
+  .cafeteria-original .gallery-carousel { grid-template-rows: minmax(360px, 68vw) 74px; }
+  .cafeteria-original .gallery-controls { padding: 0 22px; }
+  .cafeteria-original .visit-details { padding-top: 0; grid-template-columns: 1fr; }
+  .cafeteria-original .contact { padding: 80px 24px; }
+  .cafeteria-original .contact form { padding-top: 0; }
+  .cafeteria-original footer { gap: 20px; align-items: flex-start; flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cafeteria-original *,
+  .cafeteria-original *::before,
+  .cafeteria-original *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .cafeteria-original .steam { display: none; }
+}
