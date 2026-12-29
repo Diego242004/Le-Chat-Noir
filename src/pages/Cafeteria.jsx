@@ -336,7 +336,11 @@ export default function Cafeteria() {
           <div className="visit-details">
             <div>
               <span>HORARIO</span>
-              <p>Lun–Vie · 7:30–21:00<br />Sáb–Dom · 8:00–22:00</p>
+              <p>
+                Lun–Vie · 8:00–14:00 y 17:00–21:00<br />
+                Sábado · 9:00–14:00 y 17:00–21:00<br />
+                Domingo · Cerrado
+              </p>
             </div>
             <div>
               <span>ENCUÉNTRANOS</span>

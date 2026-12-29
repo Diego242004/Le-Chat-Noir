@@ -61,7 +61,7 @@ export default function Home() {
         </div>
 
         <div className="relative z-10 flex items-center gap-6 font-mono text-[11px] text-neutral-500">
-          <span>Lun–Dom · Puebla</span>
+          <span>Lun–Sáb · Puebla</span>
           <span>•</span>
           <span>Pedido en línea</span>
         </div>
